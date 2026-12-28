@@ -63,25 +63,6 @@ These are hypotheses to test, not proven effects.
 - **The unit of `TotalTimeWatched` is not documented**, so results are shown as shares and relative differences.
 - **Profiles are incomplete.** 920 users have an age of 0, treated here as missing. Gender and province are blank for 920 each.
 
-## Reproducing the usage figures
-
-Requires Python with `pandas` and `openpyxl`. Place the viewing file in `data/`.
-
-```python
-import pandas as pd
-
-v = pd.read_excel("data/1890Viewership_Analysis.xlsx")
-v["date"] = pd.to_datetime(v["DateID"].astype(str))
-
-# Weekday watch time against the daily average
-daily = v[v["date"] >= "2021-01-01"].groupby("date")["TotalTimeWatched"].sum()
-print(daily.groupby(daily.index.day_name()).mean() / daily.mean() - 1)
-
-# Share of watch time by platform and play type
-for column in ["Platform", "PlayEventType"]:
-    print(v.groupby(column)["TotalTimeWatched"].sum() / v["TotalTimeWatched"].sum())
-```
-
 ## Next steps
 
 - Obtain a `UserID` to `CustomerID` mapping.
